@@ -6,7 +6,7 @@ image:
   pullPolicy: IfNotPresent
 
 ui:
-  message: "Hello from Helm + Argo CD!"
+  message: "Updated through gitops using helm"
   color: "#2563eb"
 
 service:
