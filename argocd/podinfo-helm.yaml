@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: podinfo-helm
+  namespace: argocd
+
+spec:
+  project: default
+
+  sources:
+    - repoURL: https://stefanprodan.github.io/podinfo
+      chart: podinfo
+      targetRevision: 6.15.0
+
+      helm:
+        releaseName: podinfo-helm
+        valueFiles:
+          - $values/helm/values/podinfo-helm.yaml
+
+    - repoURL: https://github.com/FAHID-KHAN/Homelab-platformOps.git
+      targetRevision: dev/v1
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: podinfo-helm
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

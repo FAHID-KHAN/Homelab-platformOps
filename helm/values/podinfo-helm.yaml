@@ -1,0 +1,30 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/stefanprodan/podinfo
+  tag: "6.15.0"
+  pullPolicy: IfNotPresent
+
+ui:
+  message: "Hello from Helm + Argo CD!"
+  color: "#2563eb"
+
+service:
+  enabled: true
+  type: ClusterIP
+  httpPort: 9898
+  metricsPort: 9797
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+ingress:
+  enabled: false
+
+serviceMonitor:
+  enabled: false
