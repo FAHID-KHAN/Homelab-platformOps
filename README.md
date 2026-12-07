@@ -33,4 +33,18 @@ kubectl kustomize applications/podinfo/overlays/prod
 
 ## Deployment
 
-Argo CD will manage deployments in Milestone 3.
+Argo CD Applications (in `argocd/`), tracking the `dev/v1` branch:
+
+- `podinfo-dev`: Kustomize dev overlay, auto-sync with self-heal
+- `podinfo-helm`: upstream Podinfo chart 6.15.0 with values from `helm/values/podinfo-helm.yaml`, manual sync
+- `podinfo-prod`: not yet created
+
+## Demo API
+
+`demo-api/` is a FastAPI service used for the CI milestone.
+
+    cd demo-api
+    python3 -m venv .venv
+    .venv/bin/pip install -r requirements-dev.txt
+    .venv/bin/python -m pytest -q
+    docker build -t demo-api:local .
